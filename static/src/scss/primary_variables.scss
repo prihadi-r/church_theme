@@ -1,0 +1,54 @@
+// ============================================================================
+// Church Theme - Primary Variables
+// ----------------------------------------------------------------------------
+// Override the Bootstrap / Odoo website theme variables here. These values
+// drive the whole palette so the theme stays consistent and easy to re-brand.
+// ============================================================================
+
+// ---- Google Fonts (Poppins + Inter) ----------------------------------------
+// NOTE: Fonts are NOT loaded with an SCSS `@import url(...)` here. Odoo's SCSS
+// pipeline hoists @import statements to the top of the bundle and splits them on
+// the semicolons that Google Fonts v2 URLs contain (e.g. `wght@400;500`), which
+// leaves the @import unterminated and breaks the whole compiled stylesheet.
+// The webfonts are loaded via a proper <link> in views/assets.xml instead, and
+// the font stacks below are referenced by the theme's CSS.
+
+// ---- Brand palette ----------------------------------------------------------
+$o-cc1-brand: #1a1a1a;      // Primary brand color (deep charcoal, from news page)
+$o-cc2-brand: #9a7b4f;      // Secondary brand color (warm brown)
+$o-cc3-brand: #9a7b4f;      // Accent color (warm brown/gold)
+
+// ---- Base color map (used by Odoo's color classes) -------------------------
+$o-color-list: (
+    'cc1': $o-cc1-brand,
+    'cc2': $o-cc2-brand,
+    'cc3': $o-cc3-brand,
+);
+
+// ---- Typography -------------------------------------------------------------
+// Font stacks. The actual webfonts are loaded via the 'web_fonts' model in
+// theme_data.xml; these SCSS variables just define which stacks get applied.
+$o-theme-fonts: (
+    'primary': 'Poppins',       // Headings
+    'secondary': 'Inter',       // Body text
+    'tertiary': 'Poppins',
+);
+
+// Default font sizes and weights
+$o-font-size-base: 1rem;
+$o-headings-font-weight: 600;
+$o-body-font-family: 'Inter', sans-serif;
+$o-headings-font-family: 'Poppins', sans-serif;
+
+// ---- Rounded corners & spacing ----------------------------------------------
+$o-border-radius: 8px;
+$o-card-border-radius: 12px;
+$o-btn-border-radius: 999px;   // Pill-shaped buttons
+
+// ---- Buttons -----------------------------------------------------------------
+$o-btn-primary-bg: $o-cc1-brand;
+$o-btn-primary-border: $o-cc1-brand;
+$o-btn-primary-color: #ffffff;
+$o-btn-secondary-bg: $o-cc3-brand;
+$o-btn-secondary-border: $o-cc3-brand;
+$o-btn-secondary-color: #ffffff;

@@ -1,0 +1,135 @@
+// ============================================================================
+// Church Theme - Additional Styles
+// ----------------------------------------------------------------------------
+// Theme-level styles layered on top of Odoo's default website styles.
+// ============================================================================
+
+// ---- General -----------------------------------------------------------------
+body {
+    font-family: $o-body-font-family;
+    color: $o-cc1-brand;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: $o-headings-font-family;
+    font-weight: $o-headings-font-weight;
+}
+
+// ---- Buttons -----------------------------------------------------------------
+.btn {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border-radius: $o-btn-border-radius;
+}
+
+// ---- Header ------------------------------------------------------------------
+// Odoo 18 renders the header as `<header id="top">` with a `<nav>` inside.
+header#top {
+    .navbar-brand {
+        font-family: $o-headings-font-family;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .o_church_navbar {
+        .nav-link {
+            font-weight: 500;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: $o-cc3-brand;
+        }
+    }
+}
+
+// ---- Hero section -------------------------------------------------------------
+#o_hero {
+    position: relative;
+    background:
+        linear-gradient(135deg, rgba($o-cc1-brand, 0.94), rgba($o-cc2-brand, 0.84)),
+        $o-cc1-brand;
+    color: #ffffff;
+
+    .o_hero_title {
+        font-size: 3.25rem;
+        font-weight: 700;
+    }
+
+    .o_hero_subtitle {
+        font-size: 1.25rem;
+        opacity: 0.92;
+    }
+
+    .o_hero_eyebrow {
+        font-family: $o-headings-font-family;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+    }
+}
+
+// ---- Cards --------------------------------------------------------------------
+.o_card {
+    border: none;
+    border-radius: $o-card-border-radius;
+    box-shadow: 0 6px 24px rgba($o-cc1-brand, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #ffffff;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba($o-cc1-brand, 0.14);
+    }
+
+    .o_card_date {
+        background: linear-gradient(135deg, $o-cc1-brand, $o-cc2-brand);
+        color: #ffffff;
+        border-radius: $o-card-border-radius $o-card-border-radius 0 0;
+    }
+}
+
+// ---- Call to action block ------------------------------------------------------
+.o_cta {
+    background:
+        linear-gradient(135deg, rgba($o-cc1-brand, 0.94), rgba($o-cc2-brand, 0.84)),
+        $o-cc1-brand;
+    color: #ffffff;
+}
+
+// ---- Accent text --------------------------------------------------------------
+.text-accent {
+    color: $o-cc3-brand;
+}
+
+// ---- Section spacing helper ----------------------------------------------------
+.s_section_padding {
+    padding: 4.5rem 0;
+}
+
+// ---- Footer -------------------------------------------------------------------
+// Odoo 18 wraps the footer in `<footer id="bottom">` containing the editable `#footer`.
+footer#bottom {
+    background-color: $o-cc1-brand;
+    color: rgba(255, 255, 255, 0.85);
+
+    a {
+        color: rgba(255, 255, 255, 0.85);
+
+        &:hover {
+            color: $o-cc3-brand;
+            text-decoration: none;
+        }
+    }
+
+    h5 {
+        color: #ffffff;
+    }
+
+    .o_footer_brand {
+        font-family: $o-headings-font-family;
+        font-weight: 700;
+        color: #ffffff;
+    }
+}

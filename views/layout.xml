@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================================
+        Custom Header
+
+        Odoo 18 renders the website header by having a template inherit
+        `website.layout` and replace the `<nav>` inside `<header>`. The menu
+        itself is rendered with Odoo's own `website.navbar`, `website.navbar_nav`
+        and `website.submenu` sub-templates, so menus / mega-menus / login links
+        keep working out of the box.
+        ============================================================================ -->
+    <template id="header_custom" inherit_id="website.layout"
+              name="Church Header" active="True" priority="999">
+        <xpath expr="//header//nav" position="replace">
+            <t t-call="website.navbar">
+                <t t-set="_navbar_classes" t-valuef="d-none d-lg-block shadow-sm o_church_navbar"/>
+
+                <div id="o_main_nav" class="o_main_nav container">
+                    <!-- Brand (logo or site name) -->
+                    <t t-call="website.placeholder_header_brand">
+                        <t t-set="_link_class" t-valuef="me-4"/>
+                    </t>
+
+                    <!-- Main menu -->
+                    <t t-call="website.navbar_nav">
+                        <t t-set="_nav_class" t-valuef="me-auto"/>
+                        <t t-foreach="website.menu_id.child_id" t-as="submenu">
+                            <t t-call="website.submenu">
+                                <t t-set="item_class" t-valuef="nav-item"/>
+                                <t t-set="link_class" t-valuef="nav-link"/>
+                            </t>
+                        </t>
+                    </t>
+
+                    <!-- Extra header elements (sign in, CTA, ...) -->
+                    <ul class="navbar-nav align-items-center gap-2 flex-shrink-0 justify-content-end ps-3">
+                        <t t-call="website.placeholder_header_call_to_action">
+                            <t t-set="_item_class" t-valuef="flex-grow-1"/>
+                            <t t-set="_div_class" t-valuef="d-flex align-items-center"/>
+                        </t>
+                    </ul>
+                </div>
+            </t>
+
+            <!-- Keep the responsive mobile header provided by Odoo -->
+            <t t-call="website.template_header_mobile"/>
+        </xpath>
+    </template>
+
+    <!-- ============================================================================
+        Custom Footer
+
+        Replaces the editable footer zone (`#footer`) with the theme layout.
+        The copyright bar below it is managed separately by `website.layout`,
+        so it is not duplicated here.
+        ============================================================================ -->
+    <template id="footer_custom" inherit_id="website.layout"
+              name="Church Footer" active="True" priority="999">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="oe_structure oe_structure_solo"
+                 t-ignore="true" t-if="not no_footer">
+                <section class="s_text_block pt48 pb16" data-snippet="s_text_block"
+                         data-name="Text">
+                    <div class="container">
+                        <div class="row">
+                            <!-- About / brand -->
+                            <div class="col-lg-4 pt16 pb16">
+                                <h5 class="o_footer_brand mb-3">Church</h5>
+                                <p class="mb-3">
+                                    A welcoming community of faith, hope and love.
+                                    Join us for worship, fellowship and service.
+                                </p>
+                                <div class="s_social_media text-start o_not_editable"
+                                     data-snippet="s_social_media" data-name="Social Media"
+                                     contenteditable="false">
+                                    <h5 class="s_social_media_title d-none"
+                                        contenteditable="true">Follow us</h5>
+                                    <a href="/website/social/facebook" class="s_social_media_facebook"
+                                       target="_blank" aria-label="Facebook">
+                                        <i class="fa fa-facebook rounded-circle shadow-sm o_editable_media"/>
+                                    </a>
+                                    <a href="/website/social/twitter" class="s_social_media_twitter"
+                                       target="_blank" aria-label="X">
+                                        <i class="fa fa-twitter rounded-circle shadow-sm o_editable_media"/>
+                                    </a>
+                                    <a href="/website/social/instagram" class="s_social_media_instagram"
+                                       target="_blank" aria-label="Instagram">
+                                        <i class="fa fa-instagram rounded-circle shadow-sm o_editable_media"/>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Explore links -->
+                            <div class="col-lg-2 pt16 pb16">
+                                <h5>Explore</h5>
+                                <ul class="list-unstyled">
+                                    <li class="py-1"><a href="/">Home</a></li>
+                                    <li class="py-1"><a href="#">About us</a></li>
+                                    <li class="py-1"><a href="#">Sermons</a></li>
+                                    <li class="py-1"><a href="#">Events</a></li>
+                                    <li class="py-1"><a href="/contactus">Contact us</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Get in touch -->
+                            <div class="col-lg-3 pt16 pb16">
+                                <h5>Get in touch</h5>
+                                <ul class="list-unstyled">
+                                    <li class="py-1"><i class="fa fa-1x fa-fw fa-envelope me-2"/>
+                                        <a href="mailto:info@church.example.com">info@church.example.com</a></li>
+                                    <li class="py-1"><i class="fa fa-1x fa-fw fa-phone me-2"/>
+                                        <span class="o_force_ltr"><a href="tel:+1 555-555-5556">+1 555-555-5556</a></span></li>
+                                    <li class="py-1"><i class="fa fa-1x fa-fw fa-map-marker me-2"/>
+                                        <span>250 Executive Park Blvd, San Francisco</span></li>
+                                </ul>
+                            </div>
+
+                            <!-- Service times -->
+                            <div class="col-lg-3 pt16 pb16">
+                                <h5>Service Times</h5>
+                                <p class="mb-1"><b>Sunday</b><br/>9:00 AM &amp; 11:00 AM</p>
+                                <p class="mb-0"><b>Wednesday</b><br/>7:00 PM Bible Study</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

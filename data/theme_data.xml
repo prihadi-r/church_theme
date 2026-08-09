@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--
+            The custom header and footer are applied automatically because the
+            `header_custom` and `footer_custom` templates in ../views/layout.xml
+            are active inherit views on `website.layout` (they replace the header
+            <nav> and the #footer zone).
+
+            Odoo ships a built-in header template (`website.template_header_default`)
+            that also replaces the header <nav>. Only one header template may
+            replace that node at a time, so we deactivate the built-in one here.
+            It can still be re-enabled later from the Website Builder's
+            "Customize" panel, which toggles the `active` flag of header/footer
+            template views.
+
+            Note: there is no `header_template_id` / `footer_template_id` field
+            on the `website` model in Odoo 18, so none is set here.
+        -->
+        <record id="website.template_header_default" model="ir.ui.view">
+            <field name="active">False</field>
+        </record>
+    </data>
+</odoo>

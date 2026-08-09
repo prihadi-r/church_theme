@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================================
+        Pre-built homepage
+        Assembles the theme's landing page blocks into the homepage. The blocks
+        remain fully editable in the Website Builder because they are the same
+        snippet sections exposed in the Snippets palette.
+        ============================================================================ -->
+    <template id="homepage" inherit_id="website.homepage"
+              name="Church Homepage" active="True">
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <t t-call="church_theme.s_hero"/>
+            <t t-call="church_theme.s_features"/>
+            <t t-call="church_theme.s_events"/>
+            <t t-call="church_theme.s_cta"/>
+        </xpath>
+    </template>
+
+</odoo>
