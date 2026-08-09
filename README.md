@@ -1,9 +1,16 @@
-# Church Theme — Custom Odoo 18 Website Theme
+# Darash — Church Theme (Odoo 18)
 
 A clean, corporate-style **website theme for Odoo 18**, designed for churches and
 faith-based communities. It layers a custom header, footer, landing-page blocks and
 brand styling on top of the standard Odoo Website Builder — everything stays fully
 editable with drag & drop.
+
+![Odoo](https://img.shields.io/badge/Odoo-18.0-714B67?style=for-the-badge&logo=odoo&logoColor=white)
+![Version](https://img.shields.io/badge/Version-1.0.1-9a7b4f?style=for-the-badge)
+![SCSS](https://img.shields.io/badge/SCSS-CSS-8A2BE2?style=for-the-badge)
+![Google Fonts](https://img.shields.io/badge/Fonts-Poppins%20%7C%20Inter-4285F4?style=for-the-badge&logo=googlefonts&logoColor=white)
+![GitHub Copilot](https://img.shields.io/badge/Built%20with-GitHub%20Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white)
+![License](https://img.shields.io/badge/License-LGPL--3-blue?style=for-the-badge)
 
 ---
 
@@ -13,7 +20,7 @@ editable with drag & drop.
   system (menus, dropdowns, mega-menus, login links and responsive mobile header all
   keep working out of the box).
 - **Brand colors & typography** — Poppins + Inter loaded from Google Fonts, with the
-  whole palette (navy / blue / gold) defined in one SCSS file for easy re-branding.
+  whole palette (charcoal / gold) defined in one SCSS file for easy re-branding.
 - **Reusable landing page blocks** (registered in the builder's Snippets palette):
   - **Hero** — welcome banner with call-to-action
   - **Features** — "What we offer" cards
@@ -30,7 +37,7 @@ editable with drag & drop.
 ```
 church_theme/
 ├─ __manifest__.py            Module manifest (dependencies, data, assets)
-├─ __init__.py                Empty (themes usually need no Python models)
+├─ __init__.py                Imports hooks (post_init_hook clears leftover demo homepage)
 ├─ data/
 │  └─ theme_data.xml          Sets the custom header/footer as website defaults
 ├─ views/
