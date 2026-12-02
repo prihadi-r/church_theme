@@ -1,131 +1,223 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- ============================================================================
-        Custom Header
-
-        Odoo 18 renders the website header by having a template inherit
-        `website.layout` and replace the `<nav>` inside `<header>`. The menu
-        itself is rendered with Odoo's own `website.navbar`, `website.navbar_nav`
-        and `website.submenu` sub-templates, so menus / mega-menus / login links
-        keep working out of the box.
-        ============================================================================ -->
-    <template id="header_custom" inherit_id="website.layout"
-              name="Church Header" active="True" priority="999">
-        <xpath expr="//header//nav" position="replace">
-            <t t-call="website.navbar">
-                <t t-set="_navbar_classes" t-valuef="d-none d-lg-block shadow-sm o_church_navbar"/>
-
-                <div id="o_main_nav" class="o_main_nav container">
-                    <!-- Brand (logo or site name) -->
-                    <t t-call="website.placeholder_header_brand">
-                        <t t-set="_link_class" t-valuef="me-4"/>
-                    </t>
-
-                    <!-- Main menu -->
-                    <t t-call="website.navbar_nav">
-                        <t t-set="_nav_class" t-valuef="me-auto"/>
-                        <t t-foreach="website.menu_id.child_id" t-as="submenu">
-                            <t t-call="website.submenu">
-                                <t t-set="item_class" t-valuef="nav-item"/>
-                                <t t-set="link_class" t-valuef="nav-link"/>
-                            </t>
-                        </t>
-                    </t>
-
-                    <!-- Extra header elements (sign in, CTA, ...) -->
-                    <ul class="navbar-nav align-items-center gap-2 flex-shrink-0 justify-content-end ps-3">
-                        <t t-call="website.placeholder_header_call_to_action">
-                            <t t-set="_item_class" t-valuef="flex-grow-1"/>
-                            <t t-set="_div_class" t-valuef="d-flex align-items-center"/>
-                        </t>
-                    </ul>
-                </div>
+    <!-- ===================================================================
+         HEAD (homepage metadata), top bar, church header and footer.
+         =================================================================== -->
+<template id="head_meta" inherit_id="website.layout" name="Church Homepage Head" priority="60">
+        <xpath expr="//head" position="inside">
+            <t t-if="request.httprequest.path == '/'">
+                <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+                <t t-set="ch_base" t-value="request.httprequest.url_root.rstrip('/')"/>
+                <meta name="description" t-att-content="ch_cfg['subtitle']"/>
+                <meta name="keywords"
+                      content="church, christian church, sunday worship, church events, prayer request, church calendar, christian news"/>
+                <meta property="og:type" content="website"/>
+                <meta property="og:site_name" t-att-content="ch_cfg['church_name']"/>
+                <meta property="og:title" t-att-content="ch_cfg['church_name']"/>
+                <meta property="og:description" t-att-content="ch_cfg['subtitle']"/>
+                <meta property="og:url" t-att-content="ch_base + '/'"/>
+                <meta property="og:image"
+                      t-attf-content="#{ch_base}/web/image/website/#{request.website.id}/logo"/>
+                <meta name="twitter:card" content="summary_large_image"/>
+                <meta name="twitter:title" t-att-content="ch_cfg['church_name']"/>
+                <meta name="twitter:description" t-att-content="ch_cfg['subtitle']"/>
+                <script type="application/ld+json"
+                        t-out="request.website._church_home_schema_json()"/>
             </t>
-
-            <!-- Keep the responsive mobile header provided by Odoo -->
-            <t t-call="website.template_header_mobile"/>
         </xpath>
     </template>
 
-    <!-- ============================================================================
-        Custom Footer
+<template id="topbar" inherit_id="website.layout" name="Church Topbar" priority="40">
+        <xpath expr="//header" position="before">
+            <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+            <div class="ch-topbar d-none d-lg-block">
+                <div class="container ch-topbar__inner">
+                    <div class="ch-topbar__group">
+                        <t t-foreach="ch_cfg['services'][:2]" t-as="service">
+                            <span class="ch-topbar__item">
+                                <i class="fa fa-clock-o" aria-hidden="true"/>
+                                <b t-out="service['time']"/>
+                                <span t-out="service['label']"/>
+                            </span>
+                        </t>
+                    </div>
+                    <div class="ch-topbar__group">
+                        <a t-if="ch_cfg['contact']['phone']"
+                           t-att-href="ch_cfg['contact']['phone_href']"
+                           class="ch-topbar__item">
+                            <i class="fa fa-phone" aria-hidden="true"/>
+                            <span t-out="ch_cfg['contact']['phone']"/>
+                        </a>
+                        <a t-if="ch_cfg['contact']['email']"
+                           t-attf-href="mailto:#{ch_cfg['contact']['email']}"
+                           class="ch-topbar__item">
+                            <i class="fa fa-envelope-o" aria-hidden="true"/>
+                            <span t-out="ch_cfg['contact']['email']"/>
+                        </a>
+                        <a t-if="ch_cfg['whatsapp_url']"
+                           t-att-href="ch_cfg['whatsapp_url']"
+                           class="ch-topbar__item"
+                           target="_blank" rel="noopener noreferrer">
+                            <i class="fa fa-whatsapp" aria-hidden="true"/>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a t-att-href="ch_cfg['visit_url']" class="ch-topbar__item">
+                            <i class="fa fa-map-marker" aria-hidden="true"/>
+                            <span>Visit us</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
 
-        Replaces the editable footer zone (`#footer`) with the theme layout.
-        The copyright bar below it is managed separately by `website.layout`,
-        so it is not duplicated here.
-        ============================================================================ -->
-    <template id="footer_custom" inherit_id="website.layout"
-              name="Church Footer" active="True" priority="999">
-        <xpath expr="//div[@id='footer']" position="replace">
-            <div id="footer" class="oe_structure oe_structure_solo"
-                 t-ignore="true" t-if="not no_footer">
-                <section class="s_text_block pt48 pb16" data-snippet="s_text_block"
-                         data-name="Text">
+<template id="header" inherit_id="website.layout" name="Church Header"
+              priority="999" active="True">
+        <xpath expr="//header//nav" position="replace">
+            <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+            <t t-set="ch_path" t-value="request.httprequest.path"/>
+
+            <!-- Desktop -->
+            <nav class="ch-navbar d-none d-lg-block" aria-label="Main">
+                <div id="o_main_nav" class="o_main_nav container ch-navbar__inner">
+                    <a class="ch-brand" href="/">
+                        <span class="ch-brand__mark" aria-hidden="true">&#10013;</span>
+                        <span class="ch-brand__name" t-out="request.website.name"/>
+                    </a>
+                    <ul class="ch-navbar__menu" role="menu">
+                        <t t-foreach="request.website.menu_id.child_id" t-as="menu">
+                            <li role="presentation" class="ch-navbar__item">
+                                <a role="menuitem" t-att-href="menu.url"
+                                   t-attf-class="ch-navbar__link #{'is-active' if menu.url == ch_path else ''}"
+                                   t-out="menu.name"/>
+                            </li>
+                        </t>
+                    </ul>
+                    <div class="ch-navbar__actions">
+                        <a class="ch-btn ch-btn--gold ch-btn--sm" t-att-href="ch_cfg['visit_url']">
+                            <span>Plan a visit</span>
+                            <i class="fa fa-arrow-right" aria-hidden="true"/>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Mobile -->
+            <div class="ch-mobile d-lg-none">
+                <div class="container ch-mobile__bar">
+                    <a class="ch-brand" href="/">
+                        <span class="ch-brand__mark" aria-hidden="true">&#10013;</span>
+                        <span class="ch-brand__name" t-out="request.website.name"/>
+                    </a>
+                    <button type="button" class="ch-mobile__toggle" aria-expanded="false"
+                            aria-controls="ch-mobile-menu" aria-label="Open the menu"
+                            data-ch-menu-toggle="1">
+                        <i class="fa fa-bars" aria-hidden="true"/>
+                    </button>
+                </div>
+                <div class="ch-mobile__menu" id="ch-mobile-menu" hidden="hidden">
                     <div class="container">
-                        <div class="row">
-                            <!-- About / brand -->
-                            <div class="col-lg-4 pt16 pb16">
-                                <h5 class="o_footer_brand mb-3">Church</h5>
-                                <p class="mb-3">
-                                    A welcoming community of faith, hope and love.
-                                    Join us for worship, fellowship and service.
-                                </p>
-                                <div class="s_social_media text-start o_not_editable"
-                                     data-snippet="s_social_media" data-name="Social Media"
-                                     contenteditable="false">
-                                    <h5 class="s_social_media_title d-none"
-                                        contenteditable="true">Follow us</h5>
-                                    <a href="/website/social/facebook" class="s_social_media_facebook"
-                                       target="_blank" aria-label="Facebook">
-                                        <i class="fa fa-facebook rounded-circle shadow-sm o_editable_media"/>
-                                    </a>
-                                    <a href="/website/social/twitter" class="s_social_media_twitter"
-                                       target="_blank" aria-label="X">
-                                        <i class="fa fa-twitter rounded-circle shadow-sm o_editable_media"/>
-                                    </a>
-                                    <a href="/website/social/instagram" class="s_social_media_instagram"
-                                       target="_blank" aria-label="Instagram">
-                                        <i class="fa fa-instagram rounded-circle shadow-sm o_editable_media"/>
-                                    </a>
-                                </div>
-                            </div>
+                        <ul class="ch-mobile__list">
+                            <t t-foreach="request.website.menu_id.child_id" t-as="menu">
+                                <li>
+                                    <a t-att-href="menu.url" t-out="menu.name"/>
+                                </li>
+                            </t>
+                        </ul>
+                        <a class="ch-btn ch-btn--gold" t-att-href="ch_cfg['visit_url']">
+                            <span>Plan a visit</span>
+                            <i class="fa fa-arrow-right" aria-hidden="true"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
 
-                            <!-- Explore links -->
-                            <div class="col-lg-2 pt16 pb16">
-                                <h5>Explore</h5>
-                                <ul class="list-unstyled">
-                                    <li class="py-1"><a href="/">Home</a></li>
-                                    <li class="py-1"><a href="#">About us</a></li>
-                                    <li class="py-1"><a href="#">Sermons</a></li>
-                                    <li class="py-1"><a href="#">Events</a></li>
-                                    <li class="py-1"><a href="/contactus">Contact us</a></li>
-                                </ul>
-                            </div>
-
-                            <!-- Get in touch -->
-                            <div class="col-lg-3 pt16 pb16">
-                                <h5>Get in touch</h5>
-                                <ul class="list-unstyled">
-                                    <li class="py-1"><i class="fa fa-1x fa-fw fa-envelope me-2"/>
-                                        <a href="mailto:info@church.example.com">info@church.example.com</a></li>
-                                    <li class="py-1"><i class="fa fa-1x fa-fw fa-phone me-2"/>
-                                        <span class="o_force_ltr"><a href="tel:+1 555-555-5556">+1 555-555-5556</a></span></li>
-                                    <li class="py-1"><i class="fa fa-1x fa-fw fa-map-marker me-2"/>
-                                        <span>250 Executive Park Blvd, San Francisco</span></li>
-                                </ul>
-                            </div>
-
-                            <!-- Service times -->
-                            <div class="col-lg-3 pt16 pb16">
-                                <h5>Service Times</h5>
-                                <p class="mb-1"><b>Sunday</b><br/>9:00 AM &amp; 11:00 AM</p>
-                                <p class="mb-0"><b>Wednesday</b><br/>7:00 PM Bible Study</p>
-                            </div>
+<template id="footer" inherit_id="website.layout" name="Church Footer" priority="40">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="ch-footer">
+                <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+                <div class="container ch-footer__main">
+                    <div class="ch-footer__grid">
+                        <div class="ch-footer__brand-col">
+                            <a href="/" class="ch-footer__brand" t-out="ch_cfg['church_name']"/>
+                            <p class="ch-footer__tagline" t-out="ch_cfg['tagline']"/>
+                            <ul t-if="ch_cfg['socials']" class="ch-footer__socials">
+                                <t t-foreach="ch_cfg['socials']" t-as="social">
+                                    <li>
+                                        <a t-att-href="social['url']" t-att-aria-label="social['label']"
+                                           target="_blank" rel="noopener noreferrer">
+                                            <i t-attf-class="fa #{social['icon']}" aria-hidden="true"/>
+                                        </a>
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+                        <div class="ch-footer__links-col">
+                            <h3 class="ch-footer__title">Explore</h3>
+                            <ul class="ch-footer__links">
+                                <li><a href="/">Home</a></li>
+                                <li><a t-att-href="ch_cfg['about_url']">About us</a></li>
+                                <li><a t-att-href="ch_cfg['calendar_url']">Church calendar</a></li>
+                                <li><a t-att-href="ch_cfg['church_news_url']">Church news</a></li>
+                                <li><a t-att-href="ch_cfg['news_url']">Christian news</a></li>
+                                <li><a t-att-href="ch_cfg['prayer_url']">Prayer request</a></li>
+                            </ul>
+                        </div>
+                        <div class="ch-footer__links-col">
+                            <h3 class="ch-footer__title">Service times</h3>
+                            <ul class="ch-footer__times">
+                                <t t-foreach="ch_cfg['services']" t-as="service">
+                                    <li>
+                                        <span class="ch-footer__time" t-out="service['time']"/>
+                                        <span t-out="service['label']"/>
+                                    </li>
+                                </t>
+                            </ul>
+                            <a t-att-href="ch_cfg['visit_url']" class="ch-footer__cta">
+                                Plan a visit <i class="fa fa-arrow-right" aria-hidden="true"/>
+                            </a>
+                        </div>
+                        <div class="ch-footer__links-col">
+                            <h3 class="ch-footer__title">Find us</h3>
+                            <address class="ch-footer__address">
+                                <span t-out="ch_cfg['contact']['address']" style="white-space: pre-line;"/>
+                            </address>
+                            <ul class="ch-footer__contact">
+                                <li t-if="ch_cfg['contact']['phone']">
+                                    <i class="fa fa-phone" aria-hidden="true"/>
+                                    <a t-att-href="ch_cfg['contact']['phone_href']"
+                                       t-out="ch_cfg['contact']['phone']"/>
+                                </li>
+                                <li t-if="ch_cfg['contact']['email']">
+                                    <i class="fa fa-envelope-o" aria-hidden="true"/>
+                                    <a t-attf-href="mailto:#{ch_cfg['contact']['email']}"
+                                       t-out="ch_cfg['contact']['email']"/>
+                                </li>
+                            </ul>
+                            <a t-if="ch_cfg['contact']['map_url']"
+                               t-att-href="ch_cfg['contact']['map_url']"
+                               class="ch-footer__map" target="_blank" rel="noopener noreferrer">
+                                Get directions <i class="fa fa-external-link" aria-hidden="true"/>
+                            </a>
                         </div>
                     </div>
-                </section>
+                    <div class="ch-footer__bottom">
+                        <p>© <span t-out="ch_cfg['year']"/> <span t-out="ch_cfg['church_name']"/>.
+                            All rights reserved.</p>
+                        <p class="ch-footer__legal">
+                            <a t-att-href="ch_cfg['privacy_url']">Privacy</a>
+                            <span class="ch-dot">·</span>
+                            <a t-att-href="ch_cfg['contact_url']">Contact</a>
+                        </p>
+                    </div>
+                </div>
             </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_footer_copyright')]" position="attributes">
+            <attribute name="class" add="ch-footer-native" separator=" "/>
         </xpath>
     </template>
 

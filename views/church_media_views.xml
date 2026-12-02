@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===================================================================
+         Church media items (backend)
+         =================================================================== -->
+    <record id="view_church_media_list" model="ir.ui.view">
+        <field name="name">church.homepage.media.list</field>
+        <field name="model">church.homepage.media</field>
+        <field name="arch" type="xml">
+            <list string="Church Media" decoration-info="is_featured">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="platform"/>
+                <field name="media_kind"/>
+                <field name="account"/>
+                <field name="media_date"/>
+                <field name="is_featured" widget="boolean_toggle"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_church_media_form" model="ir.ui.view">
+        <field name="name">church.homepage.media.form</field>
+        <field name="model">church.homepage.media</field>
+        <field name="arch" type="xml">
+            <form string="Church Media">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Title"/>
+                        <h1><field name="name" placeholder="Sunday worship highlights"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="platform"/>
+                            <field name="media_kind"/>
+                            <field name="account" placeholder="Darash Worship"/>
+                            <field name="media_date"/>
+                        </group>
+                        <group>
+                            <field name="is_featured"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Links">
+                        <field name="external_url" widget="url"
+                               placeholder="https://www.youtube.com/watch?v=..."/>
+                        <field name="embed_url" widget="url"
+                               placeholder="Leave empty to detect YouTube / Vimeo automatically"/>
+                    </group>
+                    <notebook>
+                        <page string="Thumbnail" name="thumbnail">
+                            <field name="thumbnail" widget="image" class="oe_avatar"/>
+                            <p class="text-muted">
+                                Landscape 16:9 images. YouTube thumbnails are used
+                                automatically when this is empty.
+                            </p>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="What is this item about?"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_church_media_search" model="ir.ui.view">
+        <field name="name">church.homepage.media.search</field>
+        <field name="model">church.homepage.media</field>
+        <field name="arch" type="xml">
+            <search string="Church Media">
+                <field name="name"/>
+                <field name="account"/>
+                <filter name="filter_youtube" string="YouTube"
+                        domain="[('platform', '=', 'youtube')]"/>
+                <filter name="filter_instagram" string="Instagram"
+                        domain="[('platform', '=', 'instagram')]"/>
+                <filter name="filter_tiktok" string="TikTok"
+                        domain="[('platform', '=', 'tiktok')]"/>
+                <filter name="filter_featured" string="Featured"
+                        domain="[('is_featured', '=', True)]"/>
+                <group expand="0" string="Group by">
+                    <filter name="group_platform" string="Platform"
+                            context="{'group_by': 'platform'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_church_media" model="ir.actions.act_window">
+        <field name="name">Church Media</field>
+        <field name="res_model">church.homepage.media</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first media item</p>
+            <p>
+                Paste a YouTube, Instagram or TikTok link. The newest items are
+                shown in the multimedia slider on the homepage.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_church_media"
+              name="Church Media"
+              parent="church_management.menu_church_operations"
+              action="action_church_media"
+              sequence="62"/>
+
+</odoo>

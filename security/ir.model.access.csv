@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_church_announcement_user,church.announcement.user,model_church_announcement,base.group_user,1,1,1,1
+access_church_announcement_public,church.announcement.public,model_church_announcement,base.group_public,1,0,0,0
+access_church_announcement_portal,church.announcement.portal,model_church_announcement,base.group_portal,1,0,0,0
+access_church_media_user,church.homepage.media.user,model_church_homepage_media,base.group_user,1,1,1,1
+access_church_media_public,church.homepage.media.public,model_church_homepage_media,base.group_public,1,0,0,0
+access_church_media_portal,church.homepage.media.portal,model_church_homepage_media,base.group_portal,1,0,0,0

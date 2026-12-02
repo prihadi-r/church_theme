@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- =============================================================
+             Demo church agenda: the next two weeks at church.
+             ============================================================= -->
+        <record id="activity_sunday_worship" model="church.activity">
+            <field name="name">Sunday worship — second service</field>
+            <field name="activity_type">event</field>
+            <field name="state">approved</field>
+            <field name="start"
+                   eval="(datetime.now() + timedelta(days=2)).replace(hour=2, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="stop"
+                   eval="(datetime.now() + timedelta(days=2)).replace(hour=4, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="activity_prayer_night" model="church.activity">
+            <field name="name">Prayer night</field>
+            <field name="activity_type">pray</field>
+            <field name="state">approved</field>
+            <field name="start"
+                   eval="(datetime.now() + timedelta(days=4)).replace(hour=12, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="stop"
+                   eval="(datetime.now() + timedelta(days=4)).replace(hour=13, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="activity_care_cell" model="church.activity">
+            <field name="name">Care cell — Alpha group</field>
+            <field name="activity_type">care_cell</field>
+            <field name="state">approved</field>
+            <field name="start"
+                   eval="(datetime.now() + timedelta(days=6)).replace(hour=11, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="stop"
+                   eval="(datetime.now() + timedelta(days=6)).replace(hour=13, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="activity_baptism" model="church.activity">
+            <field name="name">Baptism service</field>
+            <field name="activity_type">baptism</field>
+            <field name="state">approved</field>
+            <field name="start"
+                   eval="(datetime.now() + timedelta(days=9)).replace(hour=2, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="stop"
+                   eval="(datetime.now() + timedelta(days=9)).replace(hour=4, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="activity_sunday_school" model="church.activity">
+            <field name="name">Sunday School — children's nativity rehearsal</field>
+            <field name="activity_type">sunday_school</field>
+            <field name="state">approved</field>
+            <field name="start"
+                   eval="(datetime.now() + timedelta(days=11)).replace(hour=1, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="stop"
+                   eval="(datetime.now() + timedelta(days=11)).replace(hour=3, minute=30, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="activity_marriage" model="church.activity">
+            <field name="name">Marriage blessing — Andreas &amp; Maria</field>
+            <field name="activity_type">marriage</field>
+            <field name="state">approved</field>
+            <field name="start"
+                   eval="(datetime.now() + timedelta(days=14)).replace(hour=3, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="stop"
+                   eval="(datetime.now() + timedelta(days=14)).replace(hour=5, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="activity_christmas_eve" model="church.activity">
+            <field name="name">Christmas Eve candlelight service</field>
+            <field name="activity_type">event</field>
+            <field name="state">approved</field>
+            <field name="start"
+                   eval="(datetime.now() + timedelta(days=18)).replace(hour=12, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="stop"
+                   eval="(datetime.now() + timedelta(days=18)).replace(hour=14, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+    </data>
+</odoo>

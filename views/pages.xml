@@ -1,61 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- ============================================================================
-        About page
-        ============================================================================ -->
+    <!-- ====================================================================
+        About page (/about) — styled with the theme's own sections.
+        ==================================================================== -->
     <template id="page_about_view" name="About">
+        <t t-set="additional_title" t-value="'About us'"/>
         <t t-call="website.layout">
-            <div id="wrap" class="oe_structure oe_empty">
-                <!-- Page intro hero -->
-                <section class="s_about_hero s_section_padding" data-snippet="s_text_block"
-                         data-name="About Hero">
-                    <div class="container s_allow_columns">
-                        <div class="text-center">
-                            <h1 class="h1 mb-3">About Our Church</h1>
-                            <p class="lead text-muted mb-0">
-                                A welcoming community of faith, hope and love.
+            <div id="wrap" class="ch-page">
+                <header class="ch-page__hero">
+                    <div class="ch-page__texture" aria-hidden="true"/>
+                    <div class="container ch-page__hero-inner">
+                        <p class="ch-eyebrow ch-eyebrow--gold">Our church</p>
+                        <h1 class="ch-page__title">A family of faith,<br/>growing in grace.</h1>
+                        <p class="ch-page__lead">
+                            We are a community of ordinary people who have met an
+                            extraordinary God — gathered around Scripture, prayer
+                            and the table, and scattered to serve our city.
+                        </p>
+                    </div>
+                </header>
+
+                <div class="container ch-page__body">
+                    <div class="ch-about__grid">
+                        <div class="ch-about__art">
+                            <span class="ch-about__frame" aria-hidden="true"/>
+                            <img src="/church_theme/static/src/img/sanctuary.svg"
+                                 alt="" loading="lazy" width="640" height="800"/>
+                        </div>
+                        <div class="ch-about__body">
+                            <p class="ch-eyebrow">Who we are</p>
+                            <h2 class="ch-h2">Rooted in the Word,<br/>open to the city.</h2>
+                            <p class="ch-about__text">
+                                For more than a decade we have gathered as a family
+                                to worship, learn and serve. We believe everyone is
+                                welcome here, exactly as they are: the curious, the
+                                weary, the joyful and the doubting.
                             </p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Reuse the Features block -->
-                <t t-call="church_theme.s_features"/>
-
-                <!-- Our story -->
-                <section class="s_text_block s_section_padding" data-snippet="s_text_block"
-                         data-name="Our Story">
-                    <div class="container s_allow_columns">
-                        <div class="row align-items-center">
-                            <div class="col-lg-6">
-                                <h2 class="h1 mb-3">Our Story</h2>
-                                <p>
-                                    For over a decade we have gathered as a family to worship,
-                                    learn and serve. We believe that everyone is welcome here,
-                                    exactly as they are.
-                                </p>
-                                <p class="mb-0">
-                                    From Sunday worship to mid-week Bible studies, our doors
-                                    are open to people of every background and walk of life.
-                                </p>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="o_card p-4 text-center">
-                                    <i class="fa fa-2x fa-bullseye text-accent mb-3"/>
-                                    <h4>Our Mission</h4>
-                                    <p class="mb-0">
-                                        To love God, love people and make disciples who make a
-                                        difference in their community.
-                                    </p>
-                                </div>
+                            <p class="ch-about__text">
+                                Our Sunday services are centred on biblical
+                                preaching, prayer and sung worship. Through the
+                                week, care cells meet across the city to grow in
+                                friendship and faith, and our teams serve
+                                neighbourhoods and missions beyond our walls.
+                            </p>
+                            <ul class="ch-checks">
+                                <li><i class="fa fa-check" aria-hidden="true"/>
+                                    <span><b>Word-centred worship.</b> Teaching that
+                                    speaks to everyday life.</span></li>
+                                <li><i class="fa fa-check" aria-hidden="true"/>
+                                    <span><b>A place to belong.</b> Care cells and
+                                    friendships that carry you through every season.</span></li>
+                                <li><i class="fa fa-check" aria-hidden="true"/>
+                                    <span><b>Mission-hearted.</b> Serving our
+                                    neighbourhood and supporting the nations.</span></li>
+                            </ul>
+                            <div class="ch-visit__actions">
+                                <a class="ch-btn ch-btn--dark" href="/contactus">
+                                    <span>Plan your visit</span>
+                                    <i class="fa fa-arrow-right" aria-hidden="true"/>
+                                </a>
+                                <a class="ch-btn ch-btn--outline" href="/church-calendar">
+                                    <i class="fa fa-calendar-o" aria-hidden="true"/>
+                                    <span>Church calendar</span>
+                                </a>
                             </div>
                         </div>
                     </div>
-                </section>
+                </div>
 
-                <!-- Reuse the Call to Action block -->
-                <t t-call="church_theme.s_cta"/>
+                <t t-call="church_theme.section_ministries"/>
+                <t t-call="church_theme.section_visit"/>
             </div>
         </t>
     </template>
@@ -71,76 +86,7 @@
         <field name="name">About</field>
         <field name="url">/about</field>
         <field name="parent_id" ref="website.main_menu"/>
-        <field name="website_id" ref="website.default_website"/>
-    </record>
-
-    <!-- ============================================================================
-        Events page
-        ============================================================================ -->
-    <template id="page_events_view" name="Events">
-        <t t-call="website.layout">
-            <div id="wrap" class="oe_structure oe_empty">
-                <!-- Page intro hero -->
-                <section class="s_events_hero s_section_padding" data-snippet="s_text_block"
-                         data-name="Events Hero">
-                    <div class="container s_allow_columns">
-                        <div class="text-center">
-                            <h1 class="h1 mb-3">Upcoming Events</h1>
-                            <p class="lead text-muted mb-0">
-                                Join us — there is always something happening.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Reuse the Events block -->
-                <t t-call="church_theme.s_events"/>
-
-                <!-- How to get involved -->
-                <section class="s_text_block s_section_padding" data-snippet="s_text_block"
-                         data-name="Get Involved">
-                    <div class="container s_allow_columns">
-                        <div class="row">
-                            <div class="col-lg-4 mb-4">
-                                <div class="o_card h-100 p-4">
-                                    <h5><i class="fa fa-music text-accent me-2"/>Worship</h5>
-                                    <p class="mb-0">Live worship every Sunday at 9:00 &amp; 11:00 AM.</p>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 mb-4">
-                                <div class="o_card h-100 p-4">
-                                    <h5><i class="fa fa-users text-accent me-2"/>Fellowship</h5>
-                                    <p class="mb-0">Small groups and community nights throughout the week.</p>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 mb-4">
-                                <div class="o_card h-100 p-4">
-                                    <h5><i class="fa fa-handshake-o text-accent me-2"/>Serve</h5>
-                                    <p class="mb-0">Volunteer opportunities to serve our city and neighbors.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Reuse the Call to Action block -->
-                <t t-call="church_theme.s_cta"/>
-            </div>
-        </t>
-    </template>
-
-    <record id="page_events" model="website.page">
-        <field name="name">Events</field>
-        <field name="url">/events</field>
-        <field name="view_id" ref="page_events_view"/>
-        <field name="website_published">True</field>
-    </record>
-
-    <record id="menu_events" model="website.menu">
-        <field name="name">Events</field>
-        <field name="url">/events</field>
-        <field name="parent_id" ref="website.main_menu"/>
-        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence" eval="15"/>
     </record>
 
 </odoo>

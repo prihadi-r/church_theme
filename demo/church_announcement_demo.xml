@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- =============================================================
+             Demo church news — removed when the module is installed
+             without demo data.
+             ============================================================= -->
+        <record id="announcement_christmas" model="church.announcement">
+            <field name="name">Christmas at Darash: carols, candlelight and communion</field>
+            <field name="category">event</field>
+            <field name="published_date"
+                   eval="(datetime.now() - timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="summary">Three Christmas services, a children's nativity and a candlelight
+                service on Christmas Eve. A seat is waiting for you and your family.</field>
+            <field name="is_pinned" eval="True"/>
+            <field name="image" type="base64"
+                   file="church_theme/demo/img/announcement_christmas.jpg"/>
+            <field name="body"><![CDATA[
+                <p>This Christmas we celebrate the light that came into the world. Join us for
+                any of our services — every service is open to everyone, whether you have been
+                part of our church for years or are walking in for the first time.</p>
+                <h3>Service times</h3>
+                <ul>
+                    <li><strong>Christmas Eve</strong> — 19:00, candlelight service</li>
+                    <li><strong>Christmas Day</strong> — 09:00, family celebration</li>
+                    <li><strong>Sunday, 27 December</strong> — 09:00, carols and communion</li>
+                </ul>
+                <p>Children are welcome at every service. A children's programme runs during the
+                09:00 services, and a nativity presentation will be shared by our Sunday School.</p>
+                <blockquote>“The people walking in darkness have seen a great light.” — Isaiah 9:2</blockquote>
+                <p>If you would like to help with hospitality, music or the children's programme,
+                please contact the church office.</p>
+            ]]></field>
+        </record>
+
+        <record id="announcement_youth" model="church.announcement">
+            <field name="name">Youth camp registration is open</field>
+            <field name="category">community</field>
+            <field name="published_date"
+                   eval="(datetime.now() - timedelta(days=6)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="summary">Three days of worship, teaching and friendship in the hills for
+                students in grades 7–12. Early-bird places are limited.</field>
+            <field name="image" type="base64"
+                   file="church_theme/demo/img/announcement_youth.jpg"/>
+            <field name="body"><![CDATA[
+                <p>Our annual youth camp is back. Three days away from the noise, with worship,
+                teaching, games and long conversations about what it means to follow Jesus in
+                everyday life.</p>
+                <p>Registration is open to students in grades 7–12. The early-bird rate is
+                available until the end of the month, and a limited number of bursaries are
+                available for families who need them.</p>
+                <p>Talk to the youth team after a Sunday service, or write to the church office
+                to reserve a place.</p>
+            ]]></field>
+        </record>
+
+        <record id="announcement_prayer" model="church.announcement">
+            <field name="name">A week of prayer and fasting</field>
+            <field name="category">announcement</field>
+            <field name="published_date"
+                   eval="(datetime.now() - timedelta(days=10)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="summary">From Monday to Friday the church gathers at 06:00 and 19:00 to
+                pray for our city, our families and the nations.</field>
+            <field name="image" type="base64"
+                   file="church_theme/demo/img/announcement_prayer.jpg"/>
+            <field name="body"><![CDATA[
+                <p>Twice a year the whole church sets aside a week to pray and fast together.
+                This year we are praying for our city, for families in crisis, and for the
+                missionaries we support.</p>
+                <p>Morning prayer starts at 06:00 in the chapel; the evening gathering is at
+                19:00 in the main hall. Both last about an hour, and you are welcome to join
+                whichever fits your day.</p>
+                <p>If you would like prayer for something specific, you can
+                <a href="/church-pray">send a prayer request</a> at any time.</p>
+            ]]></field>
+        </record>
+
+    </data>
+</odoo>

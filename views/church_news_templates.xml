@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===================================================================
+         Public church news list
+         =================================================================== -->
+    <template id="church_news_page" name="Church News">
+        <t t-set="additional_title" t-value="'Church News'"/>
+        <t t-call="website.layout">
+            <div id="wrap" class="ch-page">
+                <header class="ch-page__hero">
+                    <div class="ch-page__texture" aria-hidden="true"/>
+                    <div class="container ch-page__hero-inner">
+                        <p class="ch-eyebrow ch-eyebrow--gold">Church life</p>
+                        <h1 class="ch-page__title">Church news</h1>
+                        <p class="ch-page__lead">
+                            Announcements, stories and notices from our church
+                            family — everything happening beyond the calendar.
+                        </p>
+                    </div>
+                </header>
+
+                <div class="container ch-page__body">
+                    <div t-if="posts" class="ch-news-grid">
+                        <t t-foreach="posts" t-as="post">
+                            <article class="ch-post-card">
+                                <a t-if="post['image_url']" class="ch-post-card__media"
+                                   t-att-href="post['url']">
+                                    <img t-att-src="post['image_url']" t-att-alt="post['title']"
+                                         loading="lazy"/>
+                                </a>
+                                <div class="ch-post-card__body">
+                                    <p class="ch-post-card__meta">
+                                        <span class="ch-chip" t-out="post['category']"/>
+                                        <time t-out="post['date']"/>
+                                    </p>
+                                    <h2 class="ch-post-card__title">
+                                        <a t-att-href="post['url']" t-out="post['title']"/>
+                                    </h2>
+                                    <p class="ch-post-card__summary" t-out="post['summary']"/>
+                                    <a t-att-href="post['url']" class="ch-link">
+                                        Read more <i class="fa fa-arrow-right" aria-hidden="true"/>
+                                    </a>
+                                </div>
+                            </article>
+                        </t>
+                    </div>
+                    <div t-else="" class="ch-empty">
+                        <h2>No church news yet</h2>
+                        <p>Announcements will appear here as soon as they are published.</p>
+                        <a href="/" class="ch-btn ch-btn--dark">Back to the homepage</a>
+                    </div>
+
+                    <nav t-if="pages and len(pages) > 1" class="ch-pager"
+                         aria-label="Church news pages">
+                        <a t-if="has_prev" t-attf-href="/church-news/page/#{page - 1}"
+                           class="ch-pager__step">
+                            <i class="fa fa-angle-left" aria-hidden="true"/> Newer
+                        </a>
+                        <span t-if="not has_prev" class="ch-pager__step is-disabled">
+                            <i class="fa fa-angle-left" aria-hidden="true"/> Newer
+                        </span>
+                        <ul class="ch-pager__pages">
+                            <t t-foreach="pages" t-as="number">
+                                <li>
+                                    <a t-attf-href="/church-news/page/#{number}"
+                                       t-attf-class="ch-pager__page #{'is-active' if number == page else ''}"
+                                       t-att-aria-current="'page' if number == page else None"
+                                       t-out="number"/>
+                                </li>
+                            </t>
+                        </ul>
+                        <a t-if="has_next" t-attf-href="/church-news/page/#{page + 1}"
+                           class="ch-pager__step">
+                            Older <i class="fa fa-angle-right" aria-hidden="true"/>
+                        </a>
+                        <span t-if="not has_next" class="ch-pager__step is-disabled">
+                            Older <i class="fa fa-angle-right" aria-hidden="true"/>
+                        </span>
+                    </nav>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ===================================================================
+         Public church news detail
+         =================================================================== -->
+    <template id="church_news_detail" name="Church News Article">
+        <t t-set="additional_title" t-value="post.name"/>
+        <t t-call="website.layout">
+            <div id="wrap" class="ch-page ch-article">
+                <header class="ch-page__hero ch-page__hero--article">
+                    <div class="container ch-page__hero-inner">
+                        <p class="ch-eyebrow ch-eyebrow--gold">
+                            <span t-out="card['category']"/>
+                            <span class="ch-dot">·</span>
+                            <time t-out="card['date']"/>
+                        </p>
+                        <h1 class="ch-page__title" t-out="post.name"/>
+                        <p t-if="card['summary']" class="ch-page__lead" t-out="card['summary']"/>
+                    </div>
+                </header>
+
+                <div class="container ch-article__body">
+                    <div t-if="card['image_url']" class="ch-article__media">
+                        <img t-att-src="card['image_url']" t-att-alt="post.name"/>
+                    </div>
+                    <div class="ch-article__content" t-field="post.body"/>
+                    <p t-if="not post.body" class="text-muted">
+                        This announcement has no body text yet.
+                    </p>
+                    <div class="ch-article__foot">
+                        <a href="/church-news" class="ch-link">
+                            <i class="fa fa-angle-left" aria-hidden="true"/> All church news
+                        </a>
+                        <a href="/" class="ch-link">Back to the homepage</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ===================================================================
+         Website menu entry
+         =================================================================== -->
+    <record id="menu_website_church_news" model="website.menu">
+        <field name="name">Church News</field>
+        <field name="url">/church-news</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" eval="22"/>
+    </record>
+
+</odoo>

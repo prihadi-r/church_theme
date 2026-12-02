@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" fill="none" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="chGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d98a5a" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#a8553a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#7f3f2c" stop-opacity=".1"/>
+    </linearGradient>
+    <radialGradient id="chGlow" cx="76%" cy="10%" r="64%">
+      <stop offset="0" stop-color="#f6c9a3" stop-opacity=".32"/>
+      <stop offset=".55" stop-color="#f6c9a3" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#f6c9a3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chRay" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#f3cfae" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#f3cfae" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="820" fill="url(#chGlow)"/>
+
+  <!-- soft light shafts -->
+  <g fill="url(#chRay)">
+    <path d="M980 0h150L760 820H620z" opacity=".5"/>
+    <path d="M820 0h90L430 820H300z" opacity=".35"/>
+  </g>
+
+  <!-- three sanctuary arches -->
+  <g stroke="url(#chGold)" stroke-width="1.2" stroke-linecap="round">
+    <!-- left / shorter -->
+    <path d="M356 820V470Q356 302 478 168Q600 302 600 470V820" opacity=".95"/>
+    <path d="M382 820V476Q382 322 478 210Q574 322 574 476V820" opacity=".5"/>
+    <path d="M478 250V820" opacity=".28"/>
+    <path d="M382 560H574" opacity=".28"/>
+    <circle cx="478" cy="392" r="30" opacity=".4"/>
+    <circle cx="478" cy="392" r="18" opacity=".3"/>
+
+    <!-- centre / tallest -->
+    <path d="M636 820V432Q636 246 766 92Q896 246 896 432V820" opacity=".95"/>
+    <path d="M664 820V440Q664 270 766 140Q868 270 868 440V820" opacity=".5"/>
+    <path d="M766 180V820" opacity=".28"/>
+    <path d="M664 540H868" opacity=".28"/>
+    <circle cx="766" cy="350" r="36" opacity=".42"/>
+    <circle cx="766" cy="350" r="22" opacity=".3"/>
+    <path d="M766 314v72M730 350h72" opacity=".18"/>
+
+    <!-- right / cropped -->
+    <path d="M948 820V486Q948 334 1074 200Q1200 334 1200 486V820" opacity=".9"/>
+    <path d="M976 820V492Q976 348 1074 232Q1172 348 1172 492V820" opacity=".45"/>
+    <path d="M1074 280V820" opacity=".24"/>
+    <path d="M976 610H1172" opacity=".24"/>
+  </g>
+
+  <!-- base line -->
+  <path d="M300 820h900" stroke="url(#chGold)" stroke-width="1" opacity=".35"/>
+</svg>

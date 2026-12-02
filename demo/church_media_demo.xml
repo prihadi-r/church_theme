@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- =============================================================
+             Demo media catalogue
+             ============================================================= -->
+        <record id="media_worship" model="church.homepage.media">
+            <field name="name">Sunday worship — full service</field>
+            <field name="platform">youtube</field>
+            <field name="media_kind">live</field>
+            <field name="account">Darash Worship</field>
+            <field name="external_url">https://www.youtube.com/watch?v=ScMzIvxBSi4</field>
+            <field name="media_date"
+                   eval="(datetime.now().date() - timedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="is_featured" eval="True"/>
+            <field name="description">The full recording of Sunday worship, including the sermon
+                and the closing prayer.</field>
+            <field name="thumbnail" type="base64" file="church_theme/demo/img/media_worship.jpg"/>
+        </record>
+
+        <record id="media_youth" model="church.homepage.media">
+            <field name="name">Youth camp recap</field>
+            <field name="platform">instagram</field>
+            <field name="media_kind">post</field>
+            <field name="account">Darash Youth</field>
+            <field name="external_url">https://www.instagram.com/</field>
+            <field name="media_date"
+                   eval="(datetime.now().date() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="thumbnail" type="base64" file="church_theme/demo/img/media_youth.jpg"/>
+        </record>
+
+        <record id="media_study" model="church.homepage.media">
+            <field name="name">Midweek Bible study — the Sermon on the Mount</field>
+            <field name="platform">youtube</field>
+            <field name="media_kind">video</field>
+            <field name="account">Darash Teaching</field>
+            <field name="external_url">https://www.youtube.com/watch?v=aqz-KE-bpKQ</field>
+            <field name="media_date"
+                   eval="(datetime.now().date() - timedelta(days=9)).strftime('%Y-%m-%d')"/>
+            <field name="thumbnail" type="base64" file="church_theme/demo/img/media_study.jpg"/>
+        </record>
+
+        <record id="media_shorts" model="church.homepage.media">
+            <field name="name">Verse of the day — Psalm 46</field>
+            <field name="platform">tiktok</field>
+            <field name="media_kind">short</field>
+            <field name="account">Darash Shorts</field>
+            <field name="external_url">https://www.tiktok.com/</field>
+            <field name="media_date"
+                   eval="(datetime.now().date() - timedelta(days=12)).strftime('%Y-%m-%d')"/>
+            <field name="thumbnail" type="base64" file="church_theme/demo/img/media_shorts.jpg"/>
+        </record>
+
+        <record id="media_christmas" model="church.homepage.media">
+            <field name="name">Christmas carols — highlights</field>
+            <field name="platform">youtube</field>
+            <field name="media_kind">video</field>
+            <field name="account">Darash Worship</field>
+            <field name="external_url">https://www.youtube.com/watch?v=ScMzIvxBSi4</field>
+            <field name="media_date"
+                   eval="(datetime.now().date() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="thumbnail" type="base64" file="church_theme/demo/img/media_christmas.jpg"/>
+        </record>
+
+        <record id="media_serve" model="church.homepage.media">
+            <field name="name">Serve day in the neighbourhood</field>
+            <field name="platform">facebook</field>
+            <field name="media_kind">post</field>
+            <field name="account">Darash Community</field>
+            <field name="external_url">https://www.facebook.com/</field>
+            <field name="media_date"
+                   eval="(datetime.now().date() - timedelta(days=26)).strftime('%Y-%m-%d')"/>
+            <field name="thumbnail" type="base64" file="church_theme/demo/img/media_serve.jpg"/>
+        </record>
+
+    </data>
+</odoo>

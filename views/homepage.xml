@@ -1,20 +1,530 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- ============================================================================
-        Pre-built homepage
-        Assembles the theme's landing page blocks into the homepage. The blocks
-        remain fully editable in the Website Builder because they are the same
-        snippet sections exposed in the Snippets palette.
-        ============================================================================ -->
-    <template id="homepage" inherit_id="website.homepage"
-              name="Church Homepage" active="True">
+    <!-- ===================================================================
+         HOMEPAGE: assemble the sections
+         =================================================================== -->
+<template id="homepage" inherit_id="website.homepage"
+              name="Church Homepage" priority="40" active="True">
         <xpath expr="//div[@id='wrap']" position="inside">
-            <t t-call="church_theme.s_hero"/>
-            <t t-call="church_theme.s_features"/>
-            <t t-call="church_theme.s_events"/>
-            <t t-call="church_theme.s_cta"/>
+            <t t-call="church_theme.section_hero"/>
+            <t t-call="church_theme.section_quick"/>
+            <t t-call="church_theme.section_about"/>
+            <t t-call="church_theme.section_news"/>
+            <t t-call="church_theme.section_agenda"/>
+            <t t-call="church_theme.section_media"/>
+            <t t-call="church_theme.section_ministries"/>
+            <t t-call="church_theme.section_visit"/>
         </xpath>
+    </template>
+
+<template id="section_hero" name="Church Hero">
+        <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+        <section class="ch-hero" data-snippet="ch_hero" data-name="Church Hero">
+            <div class="ch-hero__art" aria-hidden="true"/>
+            <div class="container ch-hero__inner">
+                <p class="ch-eyebrow ch-eyebrow--light" t-out="ch_cfg['eyebrow']"/>
+                <h1 class="ch-hero__title" t-out="ch_cfg['title']"/>
+                <p class="ch-hero__lead" t-out="ch_cfg['subtitle']"/>
+                <div class="ch-hero__actions">
+                    <a class="ch-btn ch-btn--gold" t-att-href="ch_cfg['visit_url']">
+                        <span>Plan your visit</span>
+                        <i class="fa fa-arrow-right" aria-hidden="true"/>
+                    </a>
+                    <a class="ch-btn ch-btn--ghost" t-att-href="ch_cfg['watch_url']">
+                        <i class="fa fa-play" aria-hidden="true"/>
+                        <span>Watch latest</span>
+                    </a>
+                </div>
+                <ul class="ch-hero__times" aria-label="Service times">
+                    <t t-foreach="ch_cfg['services']" t-as="service">
+                        <li class="ch-hero__time">
+                            <span class="ch-hero__time-value" t-out="service['time']"/>
+                            <span class="ch-hero__time-label" t-out="service['label']"/>
+                        </li>
+                    </t>
+                </ul>
+            </div>
+        </section>
+    </template>
+
+<template id="section_quick" name="Church Welcome Strip">
+        <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+        <section class="ch-quick" data-snippet="ch_quick" data-name="Welcome Strip">
+            <div class="container">
+                <div class="ch-quick__grid">
+                    <article class="ch-quick__card">
+                        <span class="ch-quick__icon"><i class="fa fa-clock-o" aria-hidden="true"/></span>
+                        <h2 class="ch-quick__title">Gather with us</h2>
+                        <ul class="ch-quick__list">
+                            <t t-foreach="ch_cfg['services']" t-as="service">
+                                <li>
+                                    <span class="ch-quick__time" t-out="service['time']"/>
+                                    <span t-out="service['label']"/>
+                                </li>
+                            </t>
+                        </ul>
+                    </article>
+                    <article class="ch-quick__card">
+                        <span class="ch-quick__icon"><i class="fa fa-map-o" aria-hidden="true"/></span>
+                        <h2 class="ch-quick__title">Find us</h2>
+                        <p class="ch-quick__text" t-out="ch_cfg['contact']['address'] or 'Our doors are open every Sunday.'"
+                           style="white-space: pre-line;"/>
+                        <a t-if="ch_cfg['contact']['map_url']"
+                           t-att-href="ch_cfg['contact']['map_url']"
+                           class="ch-quick__link" target="_blank" rel="noopener noreferrer">
+                            Get directions <i class="fa fa-arrow-right" aria-hidden="true"/>
+                        </a>
+                    </article>
+                    <article class="ch-quick__card">
+                        <span class="ch-quick__icon"><i class="fa fa-heart-o" aria-hidden="true"/></span>
+                        <h2 class="ch-quick__title">First time here?</h2>
+                        <p class="ch-quick__text">
+                            Come as you are. A warm welcome, a clear message and a
+                            place to belong await you.
+                        </p>
+                        <a t-att-href="ch_cfg['visit_url']" class="ch-quick__link">
+                            Plan a visit <i class="fa fa-arrow-right" aria-hidden="true"/>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+<template id="section_about" name="Church About">
+        <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+        <section class="ch-about" data-snippet="ch_about" data-name="Church About">
+            <div class="container">
+                <div class="ch-about__grid">
+                    <div class="ch-about__art">
+                        <span class="ch-about__frame" aria-hidden="true"/>
+                        <img src="/church_theme/static/src/img/sanctuary.svg"
+                             alt="" loading="lazy" width="640" height="800"/>
+                    </div>
+                    <div class="ch-about__body">
+                        <p class="ch-eyebrow">Our church</p>
+                        <h2 class="ch-h2">A family of faith,<br/>growing in grace.</h2>
+                        <p class="ch-about__text">
+                            <t t-out="ch_cfg['church_name']"/> is a community of
+                            ordinary people who have met an extraordinary God. We
+                            gather each week around Scripture, prayer and the
+                            table, and we scatter each day to serve our city with
+                            generosity and hope.
+                        </p>
+                        <ul class="ch-checks">
+                            <li><i class="fa fa-check" aria-hidden="true"/>
+                                <span><b>Word-centred worship.</b> Biblical
+                                preaching that speaks to everyday life.</span></li>
+                            <li><i class="fa fa-check" aria-hidden="true"/>
+                                <span><b>A place to belong.</b> Care cells and
+                                friendships that carry you through every season.</span></li>
+                            <li><i class="fa fa-check" aria-hidden="true"/>
+                                <span><b>Mission-hearted.</b> Serving our
+                                neighbourhood and supporting the nations.</span></li>
+                        </ul>
+                        <a t-att-href="ch_cfg['about_url']" class="ch-link">
+                            More about us <i class="fa fa-arrow-right" aria-hidden="true"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+<template id="section_news" name="Christian News Slider">
+        <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+        <t t-set="ch_slides" t-value="request.website._church_home_slides(9)"/>
+        <section class="ch-news" id="ch-news" data-snippet="ch_news_slider" data-name="Christian News">
+            <div class="container">
+                <div class="ch-section-head">
+                    <div class="ch-section-head__text">
+                        <p class="ch-eyebrow">Faith in the world</p>
+                        <h2 class="ch-h2">Christian news</h2>
+                        <p class="ch-section-sub">
+                            Headlines from trusted Christian news sources, gathered
+                            daily for the congregation.
+                        </p>
+                    </div>
+                    <a t-att-href="ch_cfg['news_url']" class="ch-link ch-section-head__link">
+                        All Christian news <i class="fa fa-arrow-right" aria-hidden="true"/>
+                    </a>
+                </div>
+
+                <div t-if="ch_slides" class="ch-carousel ch-carousel--news"
+                     data-ch-carousel="1" data-ch-label="Christian news">
+                    <div class="ch-carousel__viewport" tabindex="0"
+                         aria-label="Christian news articles, scrollable">
+                        <div class="ch-carousel__track">
+                            <t t-foreach="ch_slides" t-as="slide">
+                                <article class="ch-news-card">
+                                    <div class="ch-news-card__top">
+                                        <span class="ch-chip" t-out="slide['category']"/>
+                                        <time class="ch-news-card__date" t-out="slide['date_short']"/>
+                                    </div>
+                                    <h3 class="ch-news-card__title">
+                                        <a t-att-href="slide['url']" target="_blank"
+                                           rel="noopener noreferrer" t-out="slide['title']"/>
+                                    </h3>
+                                    <p class="ch-news-card__summary" t-out="slide['summary']"/>
+                                    <div class="ch-news-card__foot">
+                                        <span class="ch-news-card__source" t-out="slide['source']"/>
+                                        <a t-att-href="slide['url']" target="_blank"
+                                           rel="noopener noreferrer" class="ch-news-card__more"
+                                           t-attf-aria-label="Read: #{slide['title']}">
+                                            Read <i class="fa fa-arrow-right" aria-hidden="true"/>
+                                        </a>
+                                    </div>
+                                </article>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="ch-carousel__controls">
+                        <div class="ch-carousel__dots" role="group" aria-label="Choose a news article"/>
+                        <div class="ch-carousel__arrows">
+                            <button type="button" class="ch-carousel__btn" data-ch-prev="1"
+                                    aria-label="Previous articles">
+                                <i class="fa fa-angle-left" aria-hidden="true"/>
+                            </button>
+                            <button type="button" class="ch-carousel__btn" data-ch-next="1"
+                                    aria-label="Next articles">
+                                <i class="fa fa-angle-right" aria-hidden="true"/>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div t-else="" class="ch-empty">
+                    <h3>News is on its way</h3>
+                    <p>Christian news is collected automatically every day.</p>
+                    <a t-att-href="ch_cfg['news_url']" class="ch-btn ch-btn--dark">
+                        Open the news page
+                    </a>
+                </div>
+            </div>
+        </section>
+    </template>
+
+<template id="section_agenda" name="Church Agenda and News">
+        <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+        <t t-set="ch_agenda" t-value="request.website._church_home_agenda(6)"/>
+        <t t-set="ch_news" t-value="request.website._church_home_news(3)"/>
+        <section class="ch-agenda" id="ch-agenda"
+                 data-snippet="ch_agenda" data-name="Church Agenda and News">
+            <div class="container">
+                <div class="ch-section-head">
+                    <div class="ch-section-head__text">
+                        <p class="ch-eyebrow">This season</p>
+                        <h2 class="ch-h2">Church agenda &amp; news</h2>
+                        <p class="ch-section-sub">
+                            What is happening in the life of our church — worship,
+                            sacraments, care cells and the notices that matter.
+                        </p>
+                    </div>
+                    <a t-att-href="ch_cfg['calendar_url']" class="ch-link ch-section-head__link">
+                        Full calendar <i class="fa fa-arrow-right" aria-hidden="true"/>
+                    </a>
+                </div>
+
+                <div class="row g-4 ch-agenda__grid">
+                    <div t-attf-class="#{'col-lg-7' if ch_news else 'col-12'}">
+                        <div class="ch-agenda__panel">
+                            <h3 class="ch-subhead">
+                                <span>Upcoming agenda</span>
+                                <span class="ch-subhead__hint"
+                                      t-out="'Next activities' if ch_agenda['upcoming'] else 'Latest activities'"/>
+                            </h3>
+                            <t t-if="ch_agenda['items']">
+                                <ul class="ch-agenda__list">
+                                    <t t-foreach="ch_agenda['items']" t-as="item">
+                                        <li>
+                                            <a class="ch-agenda__row" t-att-href="item['url']">
+                                                <span class="ch-agenda__date" aria-hidden="true">
+                                                    <span class="ch-agenda__day" t-out="item['day']"/>
+                                                    <span class="ch-agenda__month" t-out="item['month']"/>
+                                                </span>
+                                                <span class="ch-agenda__main">
+                                                    <span class="ch-agenda__name" t-out="item['name']"/>
+                                                    <span class="ch-agenda__meta">
+                                                        <span t-out="item['weekday']"/>
+                                                        <span class="ch-dot">·</span>
+                                                        <span t-out="item['time']"/>
+                                                        <t t-if="item['partner']">
+                                                            <span class="ch-dot">·</span>
+                                                            <span t-out="item['partner']"/>
+                                                        </t>
+                                                    </span>
+                                                </span>
+                                                <span t-attf-class="ch-agenda__badge ch-agenda__badge--#{item['type_key']}"
+                                                      t-out="item['type_label']"/>
+                                            </a>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </t>
+                            <div t-else="" class="ch-empty ch-empty--small">
+                                <p>No activities published yet.</p>
+                                <a t-att-href="ch_cfg['calendar_url']" class="ch-link">
+                                    Open the calendar <i class="fa fa-arrow-right" aria-hidden="true"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div t-if="ch_news" class="col-lg-5">
+                        <div class="ch-agenda__panel ch-agenda__panel--news">
+                            <h3 class="ch-subhead">
+                                <span>Church news</span>
+                                <a t-att-href="ch_cfg['church_news_url']" class="ch-subhead__hint">
+                                    All news
+                                </a>
+                            </h3>
+                            <div class="ch-news-mini">
+                                <t t-foreach="ch_news" t-as="post">
+                                    <article class="ch-news-mini__card">
+                                        <t t-if="post['image_url']">
+                                            <a class="ch-news-mini__media" t-att-href="post['url']">
+                                                <img t-att-src="post['image_url']" t-att-alt="post['title']"
+                                                     loading="lazy"/>
+                                            </a>
+                                        </t>
+                                        <div class="ch-news-mini__body">
+                                            <p class="ch-news-mini__meta">
+                                                <span t-out="post['category']"/>
+                                                <span class="ch-dot">·</span>
+                                                <time t-out="post['date_short']"/>
+                                            </p>
+                                            <h4 class="ch-news-mini__title">
+                                                <a t-att-href="post['url']" t-out="post['title']"/>
+                                            </h4>
+                                            <p class="ch-news-mini__summary" t-out="post['summary']"/>
+                                        </div>
+                                    </article>
+                                </t>
+                            </div>
+                            <a t-att-href="ch_cfg['church_news_url']" class="ch-news-mini__all">
+                                All church news <i class="fa fa-arrow-right" aria-hidden="true"/>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+<template id="section_media" name="Church Multimedia">
+        <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+        <t t-set="ch_media" t-value="request.website._church_home_media(8)"/>
+        <t t-if="ch_media['featured']">
+            <section class="ch-media" id="ch-watch"
+                     data-snippet="ch_media" data-name="Church Multimedia">
+                <div class="container">
+                    <div class="ch-section-head ch-section-head--dark">
+                        <div class="ch-section-head__text">
+                            <p class="ch-eyebrow ch-eyebrow--gold">Watch &amp; listen</p>
+                            <h2 class="ch-h2">Our church in motion</h2>
+                            <p class="ch-section-sub">
+                                Services, teaching and moments from our YouTube,
+                                Instagram and TikTok channels.
+                            </p>
+                        </div>
+                        <a t-att-href="ch_cfg['media_url']" class="ch-link ch-link--light ch-section-head__link">
+                            All media <i class="fa fa-arrow-right" aria-hidden="true"/>
+                        </a>
+                    </div>
+
+                    <div class="ch-media__grid">
+                        <div class="ch-media__feature">
+                            <div class="ch-media__frame">
+                                <t t-if="ch_media['featured']['embed_src']">
+                                    <button type="button" class="ch-media__poster"
+                                            t-att-data-ch-embed="ch_media['featured']['embed_src']"
+                                            t-att-data-ch-title="ch_media['featured']['title']"
+                                            t-attf-aria-label="Play video: #{ch_media['featured']['title']}">
+                                        <img t-if="ch_media['featured']['image_url']"
+                                             t-att-src="ch_media['featured']['image_url']"
+                                             t-att-alt="ch_media['featured']['title']" loading="lazy"/>
+                                        <span class="ch-media__play">
+                                            <i class="fa fa-play" aria-hidden="true"/>
+                                        </span>
+                                    </button>
+                                </t>
+                                <a t-else="" t-att-href="ch_media['featured']['external_url']"
+                                   class="ch-media__poster" target="_blank" rel="noopener noreferrer">
+                                    <img t-if="ch_media['featured']['image_url']"
+                                         t-att-src="ch_media['featured']['image_url']"
+                                         t-att-alt="ch_media['featured']['title']" loading="lazy"/>
+                                    <span class="ch-media__play"><i class="fa fa-play" aria-hidden="true"/></span>
+                                </a>
+                            </div>
+                            <div class="ch-media__caption">
+                                <p class="ch-media__kicker">
+                                    <span t-out="ch_media['featured']['platform']"/>
+                                    <span class="ch-dot">·</span>
+                                    <time t-out="ch_media['featured']['date']"/>
+                                </p>
+                                <h3 class="ch-media__title">
+                                    <a t-att-href="ch_media['featured']['external_url']"
+                                       target="_blank" rel="noopener noreferrer"
+                                       t-out="ch_media['featured']['title']"/>
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="ch-media__side">
+                            <h3 class="ch-media__side-title">Latest from our channels</h3>
+                            <div t-if="ch_media['items']" class="ch-carousel ch-carousel--media"
+                                 data-ch-carousel="1" data-ch-label="Church media">
+                                <div class="ch-carousel__viewport" tabindex="0"
+                                     aria-label="Church media, scrollable">
+                                    <div class="ch-carousel__track">
+                                        <t t-foreach="ch_media['items']" t-as="item">
+                                            <a class="ch-media-card" t-att-href="item['external_url']"
+                                               target="_blank" rel="noopener noreferrer">
+                                                <span class="ch-media-card__thumb">
+                                                    <img t-if="item['image_url']"
+                                                         t-att-src="item['image_url']"
+                                                         t-att-alt="item['title']" loading="lazy"/>
+                                                    <span class="ch-media-card__play">
+                                                        <i class="fa fa-play" aria-hidden="true"/>
+                                                    </span>
+                                                </span>
+                                                <span class="ch-media-card__body">
+                                                    <span class="ch-media-card__kicker" t-out="item['platform']"/>
+                                                    <span class="ch-media-card__title" t-out="item['title']"/>
+                                                    <span class="ch-media-card__date" t-out="item['date']"/>
+                                                </span>
+                                            </a>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="ch-carousel__controls ch-carousel__controls--dark">
+                                    <div class="ch-carousel__dots" role="group"
+                                         aria-label="Choose a media item"/>
+                                    <div class="ch-carousel__arrows">
+                                        <button type="button" class="ch-carousel__btn" data-ch-prev="1"
+                                                aria-label="Previous media">
+                                            <i class="fa fa-angle-left" aria-hidden="true"/>
+                                        </button>
+                                        <button type="button" class="ch-carousel__btn" data-ch-next="1"
+                                                aria-label="Next media">
+                                            <i class="fa fa-angle-right" aria-hidden="true"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <a t-att-href="ch_cfg['media_url']" class="ch-link ch-link--light">
+                                Follow our channels <i class="fa fa-arrow-right" aria-hidden="true"/>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+<template id="section_ministries" name="Church Ministries">
+        <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+        <section class="ch-ministries" data-snippet="ch_ministries" data-name="Church Ministries">
+            <div class="container">
+                <div class="ch-section-head ch-section-head--center">
+                    <div class="ch-section-head__text">
+                        <p class="ch-eyebrow">Get involved</p>
+                        <h2 class="ch-h2">Find your place</h2>
+                        <p class="ch-section-sub">
+                            Faith grows in community. There is a place for your
+                            gifts, your questions and your family.
+                        </p>
+                    </div>
+                </div>
+                <div class="ch-ministries__grid">
+                    <a class="ch-ministry" t-att-href="ch_cfg['calendar_url']">
+                        <span class="ch-ministry__icon"><i class="fa fa-calendar-o" aria-hidden="true"/></span>
+                        <h3 class="ch-ministry__title">Worship &amp; events</h3>
+                        <p>Sunday services, prayer nights and the church calendar.</p>
+                        <span class="ch-ministry__more">See the calendar
+                            <i class="fa fa-arrow-right" aria-hidden="true"/></span>
+                    </a>
+                    <a class="ch-ministry" t-attf-href="#{ch_cfg['calendar_url']}?type=care_cell">
+                        <span class="ch-ministry__icon"><i class="fa fa-users" aria-hidden="true"/></span>
+                        <h3 class="ch-ministry__title">Care cells</h3>
+                        <p>Small groups that meet through the week to grow and care.</p>
+                        <span class="ch-ministry__more">Find a care cell
+                            <i class="fa fa-arrow-right" aria-hidden="true"/></span>
+                    </a>
+                    <a class="ch-ministry" t-att-href="ch_cfg['prayer_url']">
+                        <span class="ch-ministry__icon"><i class="fa fa-hand-paper-o" aria-hidden="true"/></span>
+                        <h3 class="ch-ministry__title">Prayer ministry</h3>
+                        <p>Send a prayer request and let the church stand with you.</p>
+                        <span class="ch-ministry__more">Request prayer
+                            <i class="fa fa-arrow-right" aria-hidden="true"/></span>
+                    </a>
+                    <a class="ch-ministry" t-att-href="ch_cfg['contact_url']">
+                        <span class="ch-ministry__icon"><i class="fa fa-globe" aria-hidden="true"/></span>
+                        <h3 class="ch-ministry__title">Missions</h3>
+                        <p>Supporting missionaries and serving our city together.</p>
+                        <span class="ch-ministry__more">Serve with us
+                            <i class="fa fa-arrow-right" aria-hidden="true"/></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </template>
+
+<template id="section_visit" name="Church Visit CTA">
+        <t t-set="ch_cfg" t-value="request.website._church_home_config()"/>
+        <section class="ch-visit" data-snippet="ch_visit" data-name="Visit Us">
+            <div class="container">
+            <div class="ch-visit__inner">
+                <div class="ch-visit__copy">
+                    <p class="ch-eyebrow ch-eyebrow--dark">First time here?</p>
+                    <h2 class="ch-visit__title">Let us make your<br/>first Sunday easy.</h2>
+                    <p class="ch-visit__text">
+                        Tell us you are coming and a member of our welcome team
+                        will meet you at the door, show you around and sit with
+                        you. No pressure, no expectations — just a warm welcome.
+                    </p>
+                    <div class="ch-visit__actions">
+                        <a class="ch-btn ch-btn--dark" t-att-href="ch_cfg['visit_url']">
+                            <span>Plan your visit</span>
+                            <i class="fa fa-arrow-right" aria-hidden="true"/>
+                        </a>
+                        <a t-if="ch_cfg['whatsapp_url']" class="ch-btn ch-btn--outline"
+                           t-att-href="ch_cfg['whatsapp_url']"
+                           target="_blank" rel="noopener noreferrer">
+                            <i class="fa fa-whatsapp" aria-hidden="true"/>
+                            <span>Chat with us</span>
+                        </a>
+                        <a t-else="" class="ch-btn ch-btn--outline"
+                           t-att-href="ch_cfg['prayer_url']">
+                            <i class="fa fa-hand-paper-o" aria-hidden="true"/>
+                            <span>Send a prayer request</span>
+                        </a>
+                    </div>
+                </div>
+                <aside class="ch-visit__aside">
+                    <h3 class="ch-visit__aside-title">Sunday at a glance</h3>
+                    <ul class="ch-visit__services">
+                        <t t-foreach="ch_cfg['services']" t-as="service">
+                            <li>
+                                <span class="ch-visit__service-time" t-out="service['time']"/>
+                                <span class="ch-visit__service-label" t-out="service['label']"/>
+                            </li>
+                        </t>
+                    </ul>
+                    <address class="ch-visit__address">
+                        <i class="fa fa-map-marker" aria-hidden="true"/>
+                        <span t-out="ch_cfg['contact']['address']" style="white-space: pre-line;"/>
+                    </address>
+                    <a t-if="ch_cfg['contact']['map_url']"
+                       t-att-href="ch_cfg['contact']['map_url']"
+                       class="ch-visit__map-link" target="_blank" rel="noopener noreferrer">
+                        Open in maps <i class="fa fa-external-link" aria-hidden="true"/>
+                    </a>
+                </aside>
+            </div>
+            </div>
+        </section>
     </template>
 
 </odoo>

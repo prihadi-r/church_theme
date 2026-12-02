@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" fill="none" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="scGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e6c8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#e9d3ac" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="scLine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6535" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#b58a4f" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- glow behind the window -->
+  <ellipse cx="320" cy="430" rx="260" ry="330" fill="url(#scGlass)"/>
+
+  <g stroke="url(#scLine)" stroke-width="1.6" stroke-linecap="round">
+    <!-- window frame -->
+    <path d="M120 760V420Q120 214 320 52Q520 214 520 420V760"/>
+    <path d="M150 760V426Q150 236 320 92Q490 236 490 426V760"/>
+
+    <!-- tracery -->
+    <path d="M320 92V760"/>
+    <path d="M150 470H490"/>
+    <path d="M150 610H490"/>
+    <circle cx="320" cy="470" r="64"/>
+    <circle cx="320" cy="470" r="40"/>
+    <path d="M320 406v128M256 470h128" opacity=".55"/>
+
+    <!-- small lancets in the lower panels -->
+    <path d="M222 610v150M222 640q38-44 0-88" opacity=".45"/>
+    <path d="M418 610v150M418 640q38-44 0-88" opacity=".45"/>
+
+    <!-- cross at the top -->
+    <path d="M320 132v54M300 156h40" stroke-width="2.2"/>
+  </g>
+
+  <!-- light rays from the window -->
+  <g fill="#c99e61" opacity=".14">
+    <path d="M320 160l190 600H420z"/>
+    <path d="M320 160L130 760h120z"/>
+  </g>
+
+  <!-- floor -->
+  <path d="M96 760h448" stroke="url(#scLine)" stroke-width="1.4" opacity=".7"/>
+</svg>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===================================================================
+         Website ▸ Configuration ▸ Settings ▸ Church Homepage
+         =================================================================== -->
+    <record id="res_config_settings_view_form_church_theme" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.church.homepage</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='website']" position="inside">
+                <block title="Church Homepage" id="church_theme_settings">
+                    <setting id="church_theme_demo" string="Demo content"
+                             help="Deletes the demo announcements, media items and agenda entries that are loaded when the theme is installed in a database with demo data. Real church content is never touched.">
+                        <button name="church_theme_remove_demo_content" type="object"
+                                string="Remove demo content" class="btn-link"
+                                confirm="Delete the demo announcements, media and agenda items installed with the theme?"/>
+                    </setting>
+                    <setting id="church_home_hero" string="Hero"
+                             help="The first screen of the homepage: welcome line, title and subtitle.">
+                        <field name="church_home_hero_eyebrow" placeholder="Welcome home"/>
+                        <field name="church_home_hero_title"
+                               placeholder="A place to belong, believe, and become."/>
+                        <field name="church_home_hero_subtitle"/>
+                        <field name="church_home_tagline" placeholder="A church for every season of life."/>
+                    </setting>
+                    <setting id="church_home_services" string="Service times"
+                             help="One service per line, written as TIME | Label.">
+                        <field name="church_home_service_times"
+                               placeholder="09:00 | Sunday Worship"/>
+                        <field name="church_home_timezone" placeholder="Asia/Jakarta"/>
+                    </setting>
+                    <setting id="church_home_links" string="Buttons and links"
+                             help="Where the homepage buttons send visitors.">
+                        <field name="church_home_visit_url" placeholder="/contactus"/>
+                        <field name="church_home_media_url" placeholder="/church-media"/>
+                        <field name="church_home_whatsapp" placeholder="6281234567890"/>
+                    </setting>
+                    <setting id="church_home_contact" string="Church contact"
+                             help="Leave a field empty to use the address, phone and email of the company.">
+                        <field name="church_home_address" placeholder="Jl. ... No. ..., City"/>
+                        <field name="church_home_phone" placeholder="+62 ..."/>
+                        <field name="church_home_email" placeholder="hello@church.org"/>
+                        <field name="church_home_map_url" placeholder="https://maps.app.goo.gl/..."/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

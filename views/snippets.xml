@@ -1,157 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- ============================================================================
-        Reusable landing page blocks
-
-        These are normal `website` building blocks. They become available in
-        the Website Builder ("Snippets") palette thanks to the registration
-        template at the bottom, which injects them into the `snippet_structure`
-        container of `website.snippets`.
-        ============================================================================ -->
-
-    <!-- Hero -->
-    <template id="s_hero" name="Hero">
-        <section id="o_hero" class="s_hero s_section_padding" data-snippet="s_hero"
-                 data-name="Hero">
-            <div class="container s_allow_columns">
-                <div class="row align-items-center">
-                    <div class="col-lg-7">
-                        <p class="o_hero_eyebrow text-accent mb-2">Welcome to Our Church</p>
-                        <h1 class="o_hero_title">A Place to Belong, Believe &amp; Become</h1>
-                        <p class="o_hero_subtitle lead">
-                            Join our family of faith in worship, community and service,
-                            and explore our church calendar and prayer requests.
-                        </p>
-                        <div class="mt-4">
-                            <a href="/church-calendar" class="btn btn-primary btn-lg me-2">Church Calendar</a>
-                            <a href="/church-pray" class="btn btn-outline-light btn-lg">Submit a Prayer</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </template>
-
-    <!-- Features / Why us -->
-    <template id="s_features" name="Features">
-        <section class="s_features s_section_padding" data-snippet="s_features"
-                 data-name="Features">
-            <div class="container s_allow_columns">
-                <div class="text-center mb-5">
-                    <h2 class="h1">What We Offer</h2>
-                    <p class="lead text-muted">Membership, events, sacraments and prayer — all in one place</p>
-                </div>
-                <div class="row">
-                    <div class="col-lg-4 mb-4">
-                        <div class="o_card h-100 p-4 text-center">
-                            <i class="fa fa-2x fa-handshake-o text-accent mb-3"/>
-                            <h4>Community &amp; Care Cells</h4>
-                            <p class="mb-0">Member types and care-cell groups (komsel) with attendees and sessions.</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 mb-4">
-                        <div class="o_card h-100 p-4 text-center">
-                            <i class="fa fa-2x fa-book text-accent mb-3"/>
-                            <h4>Sacraments &amp; Events</h4>
-                            <p class="mb-0">Baptism and marriage registrations with a clear approval workflow.</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 mb-4">
-                        <div class="o_card h-100 p-4 text-center">
-                            <i class="fa fa-2x fa-heart text-accent mb-3"/>
-                            <h4>Prayer &amp; News</h4>
-                            <p class="mb-0">Submit prayer requests and follow church news and worship events.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </template>
-
-    <!-- Events -->
-    <template id="s_events" name="Events">
-        <section class="s_events s_section_padding" data-snippet="s_events"
-                 data-name="Events">
-            <div class="container s_allow_columns">
-                <div class="d-flex align-items-end justify-content-between mb-5">
-                    <div>
-                        <h2 class="h1 mb-1">Church Calendar</h2>
-                        <p class="lead text-muted mb-0">Mark your calendar &amp; join us</p>
-                    </div>
-                    <a href="/church-calendar" class="btn btn-outline-primary">View Church Calendar</a>
-                </div>
-                <div class="row">
-                    <div class="col-lg-4 mb-4">
-                        <div class="o_card h-100">
-                            <div class="o_card_date p-3 text-center">
-                                <span class="d-block h3 mb-0">15</span>
-                                <small>Aug</small>
-                            </div>
-                            <div class="p-4">
-                                <h4>Sunday Worship</h4>
-                                <p class="text-muted mb-0"><i class="fa fa-clock-o me-1"/>9:00 AM – 12:00 PM</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 mb-4">
-                        <div class="o_card h-100">
-                            <div class="o_card_date p-3 text-center">
-                                <span class="d-block h3 mb-0">22</span>
-                                <small>Aug</small>
-                            </div>
-                            <div class="p-4">
-                                <h4>Baptism Service</h4>
-                                <p class="text-muted mb-0"><i class="fa fa-clock-o me-1"/>10:00 AM – 12:00 PM</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 mb-4">
-                        <div class="o_card h-100">
-                            <div class="o_card_date p-3 text-center">
-                                <span class="d-block h3 mb-0">29</span>
-                                <small>Aug</small>
-                            </div>
-                            <div class="p-4">
-                                <h4>Prayer Night</h4>
-                                <p class="text-muted mb-0"><i class="fa fa-clock-o me-1"/>7:00 PM – 9:00 PM</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </template>
-
-    <!-- Call to action -->
-    <template id="s_cta" name="Call to Action">
-        <section class="s_cta s_section_padding" data-snippet="s_cta"
-                 data-name="Call to Action">
-            <div class="container">
-                <div class="o_cta rounded p-5 text-center">
-                    <h2 class="h1 mb-3">Come As You Are</h2>
-                    <p class="lead mb-4">
-                        Everyone is welcome. We would love to see you this Sunday.
-                    </p>
-                    <a href="/contactus" class="btn btn-primary btn-lg">Plan a Visit</a>
-                </div>
-            </div>
-        </section>
-    </template>
-
-    <!-- =====================================================================
-        Register the snippets in the Website Builder palette
-        ===================================================================== -->
-    <template id="snippet_structure" inherit_id="website.snippets" name="Church Snippets">
+    <!-- ===================================================================
+         Homepage sections in the Website Builder palette
+         =================================================================== -->
+    <template id="snippet_structure" inherit_id="website.snippets"
+              name="Church Snippets" priority="30">
         <xpath expr="//snippets[@id='snippet_structure']" position="inside">
-            <t t-snippet="church_theme.s_hero"
-               t-thumbnail="/church_theme/static/src/img/s_hero.svg"/>
-            <t t-snippet="church_theme.s_features"
-               t-thumbnail="/church_theme/static/src/img/s_features.svg"/>
-            <t t-snippet="church_theme.s_events"
-               t-thumbnail="/church_theme/static/src/img/s_events.svg"/>
-            <t t-snippet="church_theme.s_cta"
-               t-thumbnail="/church_theme/static/src/img/s_cta.svg"/>
+            <t t-snippet="church_theme.section_hero"
+               t-thumbnail="/church_theme/static/src/img/thumb_hero.svg"/>
+            <t t-snippet="church_theme.section_news"
+               t-thumbnail="/church_theme/static/src/img/thumb_news.svg"/>
+            <t t-snippet="church_theme.section_agenda"
+               t-thumbnail="/church_theme/static/src/img/thumb_agenda.svg"/>
+            <t t-snippet="church_theme.section_media"
+               t-thumbnail="/church_theme/static/src/img/thumb_media.svg"/>
+            <t t-snippet="church_theme.section_ministries"
+               t-thumbnail="/church_theme/static/src/img/thumb_ministries.svg"/>
+            <t t-snippet="church_theme.section_visit"
+               t-thumbnail="/church_theme/static/src/img/thumb_visit.svg"/>
         </xpath>
     </template>
 
